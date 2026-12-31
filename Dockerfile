@@ -31,8 +31,7 @@ RUN curl -fL --retry 5 -o models/vae/wan_2.1_vae.safetensors \
     "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors"
 
 # LoRA de Google Drive (ID: 1uHzxEyzfozuhBFKWnCpKPdhpM1p6VChr)
-RUN gdown --fuzzy "https://drive.google.com/file/d/1uHzxEyzfozuhBFKWnCpKPdhpM1p6VChr/view?usp=sharing" \
-    -O models/loras/PENISLORA_22_LOW_e93.safetensors
+RUN python3 -c "import gdown; gdown.download(id='1uHzxEyzfozuhBFKWnCpKPdhpM1p6VChr', output='models/loras/PENISLORA_22_LOW_e93.safetensors', quiet=False)"
 
 EXPOSE 8188
 CMD ["python3", "main.py", "--listen", "::", "--port", "8188"]

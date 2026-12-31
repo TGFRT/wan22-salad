@@ -1,4 +1,4 @@
-FROM pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+FROM pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PYTHONUNBUFFERED=1
@@ -11,7 +11,7 @@ WORKDIR /workspace
 RUN git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git /workspace/ComfyUI
 
 WORKDIR /workspace/ComfyUI
-RUN pip install --no-cache-dir -r requirements.txt gdown
+RUN pip install --no-cache-dir -r requirements.txt gdown && python3 -c "import comfy.utils; print('ComfyUI import OK')"
 
 RUN mkdir -p models/diffusion_models models/vae models/text_encoders models/loras
 
